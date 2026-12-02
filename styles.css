@@ -108,6 +108,7 @@ h3, h4, p { margin: 0; }
 .bio { margin-top: 1.15rem; color: var(--accent); font-size: 1.125rem; }
 
 .portrait {
+  outline: var(--rule-width) solid var(--rule);
   margin: 0;
   justify-self: end;
   isolation: isolate;
