@@ -12,7 +12,7 @@
       /* Account for the extra space at the right of the left-aligned bio. */
       text-indent: -.58em;
     }
-    .portrait, .portrait img { border-radius: 25px; }
+    .portrait, .portrait img { border-radius: 20px; }
     .preview-contact { padding-block: 2rem 2.5rem; }
     .contact-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; }
     .contact-links > a, .email-menu > summary {
@@ -153,6 +153,12 @@
     </section>
   </main>
   <script>
+    const emailMenu = document.querySelector('.email-menu');
+    document.addEventListener('click', (event) => {
+      if (emailMenu.open && !emailMenu.contains(event.target) && !event.target.closest('a')) {
+        emailMenu.open = false;
+      }
+    });
     const email = document.querySelector('#email-address');
     const status = document.querySelector('#email-status');
     document.querySelector('#copy-email').addEventListener('click', async () => {
