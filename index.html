@@ -6,6 +6,54 @@
   <meta name="description" content="Jakob Weber, economics PhD student at the University of Innsbruck.">
   <title>Jakob Weber | Economics</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    #name {
+      font-weight: 400;
+      /* Account for the extra space at the right of the left-aligned bio. */
+      text-indent: -.58em;
+    }
+    .portrait, .portrait img { border-radius: 25px; }
+    .preview-contact { padding-block: 2rem 2.5rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; }
+    .contact-links > a, .email-menu > summary {
+      display: inline-grid;
+      width: 52.8px;
+      height: 52.8px;
+      place-items: center;
+      border: 1px solid var(--rule);
+      border-radius: .5rem;
+    }
+    .contact-links > a:hover, .email-menu > summary:hover { background: var(--paper); }
+    .contact-links svg {
+      width: 28.8px;
+      height: 28.8px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .email-menu { position: relative; }
+    .email-menu > summary { padding: 0; list-style: none; }
+    .email-menu > summary::-webkit-details-marker { display: none; }
+    .email-options {
+      position: absolute;
+      inset-block-end: calc(100% + .5rem);
+      inset-inline-start: 0;
+      z-index: 1;
+      display: grid;
+      gap: .5rem;
+      width: min(17rem, 100vw - 3rem);
+      padding: .8rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: .5rem;
+    }
+    .email-options input { width: 100%; font: inherit; }
+    .email-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+    .email-actions button { padding: .3rem .55rem; font: inherit; cursor: pointer; }
+    #email-status:empty { display: none; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -15,6 +63,7 @@
         <a href="#about">About</a>
         <a href="#research">Research</a>
         <a href="#contact">Contact</a>
+        <a href="assets/jakob-weber-cv.pdf" target="_blank" rel="noopener">CV</a>
       </nav>
     </div>
   </header>
@@ -43,7 +92,7 @@
         <!-- Duplicate this article for each working paper. -->
         <article class="entry">
           <h4>Exploitation and Incentives in Relational Contracts</h4>
-          <p class="coauthors">With Matthias Fahn</p>
+          <p class="coauthors">With <a href="https://matthiasfahn.net/" target="_blank" rel="noopener">Matthias Fahn</a></p>
           <div class="paper-actions">
             <details>
               <summary>Abstract</summary>
@@ -57,7 +106,7 @@
         </article>
         <article class="entry">
           <h4>Justifying Policies with Models: The Role of Fit</h4>
-          <p class="coauthors">With Chad Kendall and Pascal Nieder</p>
+          <p class="coauthors">With <a href="https://sites.google.com/site/chadwkendall/home" target="_blank" rel="noopener">Chad Kendall</a> and <a href="https://pascalnieder.github.io/" target="_blank" rel="noopener">Pascal Nieder</a></p>
           <div class="paper-actions">
             <details>
               <summary>Abstract</summary>
@@ -79,18 +128,43 @@
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-inner">
-        <div>
-          <h2 id="contact-title">Contact</h2>
-          <p>University of Innsbruck</p>
-          <p><a href="mailto:jakob.weber@uibk.ac.at">jakob.weber@uibk.ac.at</a></p>
-        </div>
-        <div>
-          <h2 id="cv-title">CV</h2>
-          <p><a href="assets/jakob-weber-cv.pdf" target="_blank" rel="noopener">View CV (PDF)</a></p>
+      <div class="wrap preview-contact">
+        <h2 id="contact-title">Contact</h2>
+        <div class="contact-links">
+          <details class="email-menu">
+            <summary aria-label="Email options" title="Email options"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></summary>
+            <div class="email-options">
+              <input id="email-address" aria-label="Email address" value="jakob.weber@uibk.ac.at" readonly>
+              <div class="email-actions">
+                <button type="button" id="copy-email">Copy email</button>
+                <a href="mailto:jakob.weber@uibk.ac.at">Send email</a>
+              </div>
+              <span id="email-status" role="status"></span>
+            </div>
+          </details>
+          <a href="https://www.linkedin.com/in/jakob-weber-038514246/" target="_blank" rel="noopener" aria-label="Jakob Weber on LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 11v5m4-5v5m0-3.1a2.1 2.1 0 0 1 4.2 0V16"/><circle cx="8" cy="8" r=".55" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="assets/jakob-weber-cv.pdf" target="_blank" rel="noopener" aria-label="View CV (PDF)" title="CV (PDF)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6zm8 0V8h4"/><text x="12" y="16" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="5.5" font-weight="700">CV</text></svg>
+          </a>
         </div>
       </div>
     </section>
   </main>
+  <script>
+    const email = document.querySelector('#email-address');
+    const status = document.querySelector('#email-status');
+    document.querySelector('#copy-email').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email.value);
+        status.textContent = 'Email copied.';
+      } catch {
+        email.focus();
+        email.select();
+        status.textContent = 'Email selected. Use your device’s Copy command.';
+      }
+    });
+  </script>
 </body>
 </html>
