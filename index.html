@@ -50,9 +50,30 @@
       border: 1px solid var(--rule);
       border-radius: .5rem;
     }
-    .email-options input { width: 100%; font: inherit; }
+    .email-options input {
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+    }
     .email-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-    .email-actions button { padding: .3rem .55rem; font: inherit; cursor: pointer; }
+    .email-actions button {
+      padding: 6px 10px;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--paper);
+      font: inherit;
+      font-size: .95rem;
+      cursor: pointer;
+    }
+    .email-actions button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
     #email-status:empty { display: none; }
   </style>
 </head>
