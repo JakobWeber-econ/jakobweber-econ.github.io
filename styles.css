@@ -165,7 +165,7 @@ summary { width: fit-content; color: var(--accent); cursor: pointer; font-weight
   .header-inner { justify-content: center; }
   .about-inner, .research-group, .contact-inner { grid-template-columns: minmax(0, 1fr); }
   .about-inner { align-content: center; padding-block: 1.25rem; }
-  .portrait { width: min(100%, 12.35rem); justify-self: center; }
+  .portrait { grid-row: 1; width: min(100%, 12.35rem); justify-self: center; }
   .entry { grid-column: 1; }
   .research-group { gap: .65rem; }
 }
